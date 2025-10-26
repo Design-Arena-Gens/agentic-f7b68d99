@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 18 18 22;
+  --color-fg: 243 244 246;
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[rgb(var(--color-bg))] text-[rgb(var(--color-fg))] font-body antialiased;
+}
+
+/* Focus styles */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid theme('colors.primary');
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Scrollbar */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366F1, #F59E0B);
+  border-radius: 9999px;
+}
+
+.gradient-ring {
+  position: relative;
+}
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 180deg, #6366F1, #F59E0B, #22d3ee, #6366F1);
+  filter: blur(8px);
+  border-radius: 1rem;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.parallax-bg {
+  background-image: radial-gradient(1000px 400px at 10% 10%, rgba(99,102,241,.15), transparent 40%),
+    radial-gradient(800px 400px at 90% 40%, rgba(245,158,11,.15), transparent 40%),
+    radial-gradient(600px 400px at 50% 80%, rgba(34,211,238,.15), transparent 40%);
+}
